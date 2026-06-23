@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MoneyPilot</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/pig.svg" alt="MoneyPilot" class="logo" />
+        <div>
+          <p class="eyebrow">Καλημέρα 👋</p>
+          <h1>MoneyPilot</h1>
+        </div>
+      </div>
+      <button class="round" id="resetBtn" title="Reset demo">↻</button>
+    </header>
+
+    <section class="hero">
+      <p>Διαθέσιμο υπόλοιπο</p>
+      <h2 id="balance">€1.245,50</h2>
+      <div class="hero-row">
+        <span>Έσοδα <b id="income">€1.600</b></span>
+        <span>Έξοδα <b id="expenses">€354,50</b></span>
+      </div>
+    </section>
+
+    <section class="insight">
+      <div class="spark">💡</div>
+      <p><b>MoneyPilot Insight</b><br><span id="insightText">Το μεγαλύτερο έξοδο σου είναι το Σούπερ Μάρκετ.</span></p>
+    </section>
+
+    <section class="section-head">
+      <h3>Τα κουτιά μου</h3>
+      <span>Σύρε για αλλαγή θέσης</span>
+    </section>
+
+    <section class="grid" id="tileGrid"></section>
+
+    <section class="section-head recent-head">
+      <h3>Πρόσφατες συναλλαγές</h3>
+      <button id="addBtn">+ Προσθήκη</button>
+    </section>
+
+    <section class="transactions" id="transactions"></section>
+  </main>
+
+  <dialog id="txDialog">
+    <form method="dialog" class="modal">
+      <h3>Νέα συναλλαγή</h3>
+      <input id="titleInput" placeholder="π.χ. Σκλαβενίτης" />
+      <input id="amountInput" type="number" step="0.01" placeholder="Ποσό π.χ. 32.50" />
+      <select id="categoryInput"></select>
+      <menu>
+        <button value="cancel" class="secondary">Άκυρο</button>
+        <button id="saveTx" value="default" class="primary">Αποθήκευση</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <nav class="bottom-nav">
+    <span class="active">🏠<small>Home</small></span>
+    <span>📊<small>Analytics</small></span>
+    <span>🎯<small>Goals</small></span>
+    <span>🤖<small>AI</small></span>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
